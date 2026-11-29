@@ -29,7 +29,7 @@ docker run \
   -v /dev/bus/usb:/dev/bus/usb \
   -v /dev/:/dev/ \
   -v ./Wooden-Clock:/workspaces \
-  -it pawelwarzecha/wooden_clock:0.5.2
+  -it pawelwarzecha/wooden_clock:0.6.0
 ```
 
 ### Build - inside docker ###
