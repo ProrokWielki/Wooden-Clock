@@ -126,7 +126,7 @@ RegisterTest(I2cTest, I2c4, [](Test * test) {
     uint8_t device_address{0x40 >> 1};
     uint8_t register_address{0x10};  // SUBADR3
 
-    std::span<uint8_t> read_buffer{};
+    std::array<uint8_t, 1> read_buffer{};
 
     sut.set_slave_address(device_address, I2C_Types::AddressLength::bits7);
     auto received_data = sut.read_data_from_register(register_address, read_buffer);
