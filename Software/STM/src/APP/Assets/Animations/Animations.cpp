@@ -14,5 +14,6 @@ Animation & get_animation(AnimationType animation)
             return get_arrows_animation();
         default:
             assert(false && "Unknown animation");
+            return get_hourglass_animation();
     }
 }
