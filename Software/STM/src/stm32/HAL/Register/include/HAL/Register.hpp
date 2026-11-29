@@ -135,7 +135,7 @@ public:
     template<typename TYPE_TO_WRITE_AS>
     void write(TYPE_TO_WRITE_AS value) volatile
     {
-        *(volatile TYPE_TO_WRITE_AS * const)register_ = value;
+        *reinterpret_cast<volatile TYPE_TO_WRITE_AS * const>(register_) = value;  // NOLINT(cppcoreguidelines-pro-type-reinterpret-cast)
     }
 
     /**
@@ -154,7 +154,7 @@ public:
     template<typename TYPE_TO_READ_AS>
     [[nodiscard]] TYPE_TO_READ_AS read() const volatile
     {
-        return *((volatile TYPE_TO_READ_AS * const)(register_));
+        return *reinterpret_cast<volatile TYPE_TO_READ_AS * const>(register_);  // NOLINT(cppcoreguidelines-pro-type-reinterpret-cast)
     }
 
     [[nodiscard]] uintptr_t get_address() const

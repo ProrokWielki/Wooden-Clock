@@ -1,5 +1,7 @@
 #include "include/DRV/S25FL129P.hpp"
+
 #include <array>
+#include <cassert>
 #include <cstdint>
 #include <limits>
 
@@ -116,7 +118,8 @@ uint8_t S25FL129P::get_status_register_value() const
     constexpr uint8_t READ_STATUS_REGISTER_INSTRUCTION{0x05};
     auto status = qspi_.read_data_from_register(QSPI::Mode::SingleLine, READ_STATUS_REGISTER_INSTRUCTION, status_buffer);
 
-    return status[0];
+    assert(!status.empty() && "status in empty");
+    return status.front();
 }
 
 uint8_t S25FL129P::get_configuration_register_value() const

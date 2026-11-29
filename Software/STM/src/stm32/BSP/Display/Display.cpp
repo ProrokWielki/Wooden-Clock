@@ -116,16 +116,16 @@ void Display::set_subtransfer_complete(const Transfer transferNumber)
     switch (transferNumber)
     {
         case Transfer::TLC59208F_1_Transfer:
-            transferComplete[0] = true;
+            transferComplete.at(0) = true;
             break;
         case Transfer::TLC59208F_2_Transfer:
-            transferComplete[1] = true;
+            transferComplete.at(1) = true;
             break;
         case Transfer::TLC59208F_3_Transfer:
-            transferComplete[2] = true;
+            transferComplete.at(2) = true;
             break;
         case Transfer::TLC59208F_4_Transfer:
-            transferComplete[3] = true;
+            transferComplete.at(3) = true;
             break;
         default:
             assert(false && "Unknown transfer number");

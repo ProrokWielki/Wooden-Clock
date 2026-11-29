@@ -127,15 +127,13 @@ std::span<uint8_t> SPI::read_data_from_register(GPIO & cs_pin, uint8_t register_
     while (not is_transfer_finished())
         ;
 
-    uint8_t current_byte{0};
-
     while (is_data_received())
     {
         const uint8_t discard = DR.read();
         (void)discard;
     }
 
-    while (current_byte < read_buffer.size())
+    for (auto & byte : read_buffer)
     {
         DR.write<uint8_t>(0);
 
@@ -144,7 +142,7 @@ std::span<uint8_t> SPI::read_data_from_register(GPIO & cs_pin, uint8_t register_
 
         while (is_data_received())
         {
-            read_buffer[current_byte++] = DR.read();
+            byte = DR.read();
         }
     }
 
@@ -178,15 +176,15 @@ void SPI::write_data_to_register(GPIO & cs_pin, uint8_t register_address, const 
     while (is_busy())
         ;
 
-    uint8_t current_byte{0};
-    while (current_byte < data_to_write.size())
+    for (auto const & byte : data_to_write)
     {
+
         while (is_busy())
             ;
         while (not is_transmit_finished())
             ;
 
-        DR.write(data_to_write[current_byte++]);
+        DR.write(byte);
 
         while (is_data_received())
         {
@@ -194,8 +192,6 @@ void SPI::write_data_to_register(GPIO & cs_pin, uint8_t register_address, const 
             (void)discard;
         }
     }
-
-    // disable();
 
     cs_pin.set_output_high();
 }

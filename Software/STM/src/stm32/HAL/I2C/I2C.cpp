@@ -370,7 +370,7 @@ void I2C::set_frequency(float frequency)
             {
                 error = current_error;
                 found_prescaller = prescaller;
-                found_num_of_ticks = int(num_of_ticks);
+                found_num_of_ticks = static_cast<uint8_t>(num_of_ticks);
             }
         }
     }
