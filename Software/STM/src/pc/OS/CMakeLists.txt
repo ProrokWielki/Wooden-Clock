@@ -1,5 +1,9 @@
 ADD_LIBRARY(
-  PcOsAbstraction STATIC EXCLUDE_FROM_ALL
+  OsAbstraction STATIC
   os_abstraction.cpp os_abstraction.hpp)
 
-TARGET_INCLUDE_DIRECTORIES(PcOsAbstraction PUBLIC .)
+TARGET_LINK_LIBRARIES(
+  OsAbstraction
+  PRIVATE project_options)
+
+TARGET_INCLUDE_DIRECTORIES(OsAbstraction PUBLIC .)

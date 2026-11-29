@@ -6,4 +6,4 @@ TARGET_INCLUDE_DIRECTORIES(ScreenShapes PUBLIC include)
 
 TARGET_LINK_LIBRARIES(
   ScreenShapes
-  PRIVATE BSP EmbedGUI)
+  PRIVATE BSP EmbedGUI project_options)

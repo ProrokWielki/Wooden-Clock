@@ -1,20 +1,18 @@
-IF((CMAKE_BUILD_TYPE STREQUAL "x86_Clang") OR (CMAKE_BUILD_TYPE STREQUAL
-                                               "x86_GCC"))
+SET(CLOCK_SOURCES ${CMAKE_SOURCE_DIR}/src/stm32/HAL/Clock/Clock.cpp
+                  ${CMAKE_SOURCE_DIR}/src/stm32/HAL/Clock/include/HAL/Clock.hpp)
 
-  GET_TARGET_PROPERTY(CLOCK_SOURCES Clock SOURCES)
+ADD_EXECUTABLE(
+  UtClockTest
+  ${CLOCK_SOURCES} clock_test.cpp)
 
-  SET(UPDATED_SOURCES "")
+TARGET_LINK_LIBRARIES(
+  UtClockTest
+  GTest::gtest_main
+  GTest::gmock
+  RegisterMock
+  CmsisBridge
+  HalTypes
+  project_options)
 
-  FOREACH(FILE ${CLOCK_SOURCES})
-    LIST(APPEND UPDATED_SOURCES
-         "${CMAKE_SOURCE_DIR}/src/stm32/HAL/Clock/${FILE}")
-  ENDFOREACH()
-
-  ADD_EXECUTABLE(UtClockTest ${UPDATED_SOURCES} clock_test.cpp)
-  TARGET_LINK_LIBRARIES(UtClockTest GTest::gtest_main GTest::gmock RegisterMock
-                        CmsisBridge HalTypes)
-
-  INCLUDE(GoogleTest)
-  GTEST_DISCOVER_TESTS(UtClockTest)
-
-ENDIF()
+INCLUDE(GoogleTest)
+GTEST_DISCOVER_TESTS(UtClockTest)

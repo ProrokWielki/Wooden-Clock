@@ -1,5 +1,9 @@
 ADD_LIBRARY(
-  PcClock STATIC EXCLUDE_FROM_ALL
+  Clock STATIC
   Clock.cpp include/BSP/Clock.hpp)
 
-TARGET_INCLUDE_DIRECTORIES(PcClock PUBLIC include)
+TARGET_LINK_LIBRARIES(
+  Clock
+  PRIVATE project_options)
+
+TARGET_INCLUDE_DIRECTORIES(Clock PUBLIC include)

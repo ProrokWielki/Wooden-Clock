@@ -1,5 +1,9 @@
 ADD_LIBRARY(
-  PcMagnetometer STATIC EXCLUDE_FROM_ALL
-  Magnetometer.cpp include/BSP/Magnetometer.hpp)
+  Magnetometer STATIC
+  include/BSP/Magnetometer.hpp Magnetometer.cpp)
 
-TARGET_INCLUDE_DIRECTORIES(PcMagnetometer PUBLIC include)
+TARGET_LINK_LIBRARIES(
+  Magnetometer
+  PRIVATE project_options)
+
+TARGET_INCLUDE_DIRECTORIES(Magnetometer PUBLIC include)

@@ -6,4 +6,4 @@ TARGET_INCLUDE_DIRECTORIES(ScreenHour PUBLIC include)
 
 TARGET_LINK_LIBRARIES(
   ScreenHour
-  PRIVATE BSP EmbedGUI)
+  PRIVATE BSP EmbedGUI project_options)

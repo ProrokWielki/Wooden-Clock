@@ -1,0 +1,14 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": {
+    "major": 4,
+    "minor": 0,
+    "patch": 0
+  },
+  "include": [
+    "config/cmake/presets/pc-gcc.json",
+    "config/cmake/presets/pc-clang.json",
+    "config/cmake/presets/arm-gcc.json",
+    "config/cmake/presets/arm-clang.json"
+  ]
+}

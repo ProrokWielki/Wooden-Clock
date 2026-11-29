@@ -6,4 +6,4 @@ TARGET_INCLUDE_DIRECTORIES(ScreenButtons PUBLIC include)
 
 TARGET_LINK_LIBRARIES(
   ScreenButtons
-  PRIVATE BSP EmbedGUI)
+  PRIVATE BSP EmbedGUI project_options)

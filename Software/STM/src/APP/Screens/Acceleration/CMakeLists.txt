@@ -6,4 +6,4 @@ TARGET_INCLUDE_DIRECTORIES(ScreenAcceleration PUBLIC include)
 
 TARGET_LINK_LIBRARIES(
   ScreenAcceleration
-  PRIVATE BSP EmbedGUI)
+  PRIVATE BSP EmbedGUI project_options)

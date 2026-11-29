@@ -6,4 +6,4 @@ TARGET_INCLUDE_DIRECTORIES(ScreenNorth INTERFACE include)
 
 TARGET_LINK_LIBRARIES(
   ScreenNorth
-  PRIVATE BSP EmbedGUI)
+  PRIVATE BSP EmbedGUI project_options)

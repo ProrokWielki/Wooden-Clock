@@ -6,4 +6,4 @@ TARGET_INCLUDE_DIRECTORIES(ScreenSand INTERFACE include)
 
 TARGET_LINK_LIBRARIES(
   ScreenSand
-  PRIVATE BSP EmbedGUI)
+  PRIVATE BSP EmbedGUI project_options)

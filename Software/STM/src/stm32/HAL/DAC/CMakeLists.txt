@@ -1,5 +1,5 @@
 ADD_LIBRARY(
-  DAC STATIC EXCLUDE_FROM_ALL
+  DAC STATIC
   DAC.cpp include/HAL/DAC.hpp)
 
 TARGET_LINK_LIBRARIES(
@@ -10,6 +10,7 @@ TARGET_LINK_LIBRARIES(
           GPIO
           Clock
           Register
-          DMA)
+          DMA
+          project_options)
 
 TARGET_INCLUDE_DIRECTORIES(DAC PUBLIC include)

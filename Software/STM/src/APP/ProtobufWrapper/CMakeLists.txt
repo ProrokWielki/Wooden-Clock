@@ -6,4 +6,4 @@ TARGET_INCLUDE_DIRECTORIES(protobuf_wrapper INTERFACE .)
 
 TARGET_LINK_LIBRARIES(
   protobuf_wrapper
-  PRIVATE esp_msg debug_msg)
+  PRIVATE esp_msg debug_msg project_options)

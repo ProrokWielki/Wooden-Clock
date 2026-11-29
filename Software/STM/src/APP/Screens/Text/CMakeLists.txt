@@ -6,4 +6,4 @@ TARGET_INCLUDE_DIRECTORIES(ScreenText INTERFACE include)
 
 TARGET_LINK_LIBRARIES(
   ScreenText
-  PRIVATE BSP EmbedGUI Texts)
+  PRIVATE BSP EmbedGUI Texts project_options)

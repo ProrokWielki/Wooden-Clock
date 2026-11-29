@@ -6,4 +6,4 @@ TARGET_INCLUDE_DIRECTORIES(ScreenMario INTERFACE include)
 
 TARGET_LINK_LIBRARIES(
   ScreenMario
-  PRIVATE BSP EmbedGUI)
+  PRIVATE BSP EmbedGUI project_options)

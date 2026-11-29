@@ -26,4 +26,4 @@ ADD_LIBRARY(
 
 TARGET_LINK_LIBRARIES(
   Hourglass
-  PUBLIC EmbedGUI)
+  PUBLIC EmbedGUI project_options)

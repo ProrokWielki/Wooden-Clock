@@ -1,9 +1,9 @@
 ADD_LIBRARY(
-  StmClock STATIC EXCLUDE_FROM_ALL
+  StmClock STATIC
   Clock.cpp include/BSP/Clock.hpp)
 
 TARGET_LINK_LIBRARIES(
   StmClock
-  PRIVATE HAL)
+  PRIVATE HAL project_options)
 
 TARGET_INCLUDE_DIRECTORIES(StmClock PUBLIC include)

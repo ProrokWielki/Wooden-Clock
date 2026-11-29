@@ -6,4 +6,4 @@ TARGET_INCLUDE_DIRECTORIES(ScreenHourglass INTERFACE include)
 
 TARGET_LINK_LIBRARIES(
   ScreenHourglass
-  PRIVATE BSP EmbedGUI)
+  PRIVATE BSP EmbedGUI project_options)

@@ -4,6 +4,7 @@
 #include <HAL/types.hpp>
 
 #include "../../../../src/stm32/HAL/Clock/include/HAL/Clock.hpp"
+
 struct SetClockSourceData {
     PeripheralWithSelectableClockSource peripheral;
     ClockSource clock_source;

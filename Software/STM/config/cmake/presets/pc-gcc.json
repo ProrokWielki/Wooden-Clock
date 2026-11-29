@@ -1,0 +1,114 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": {
+    "major": 4,
+    "minor": 0,
+    "patch": 0
+  },
+  "include": [
+    "base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "pc-gcc",
+      "hidden": true,
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/config/cmake/toolchain_files/pc-gcc.cmake"
+    },
+    {
+      "name": "pc-gcc-debug",
+      "inherits": "pc-gcc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "pc-gcc-release",
+      "inherits": "pc-gcc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "pc-gcc-speed",
+      "inherits": "pc-gcc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Speed"
+      }
+    },
+    {
+      "name": "pc-gcc-size",
+      "inherits": "pc-gcc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Size"
+      }
+    },
+    {
+      "name": "pc-gcc-coverage",
+      "inherits": "pc-gcc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PC_COVERAGE": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "pc-gcc-debug",
+      "configurePreset": "pc-gcc-debug"
+    },
+    {
+      "name": "pc-gcc-release",
+      "configurePreset": "pc-gcc-release"
+    },
+    {
+      "name": "pc-gcc-speed",
+      "configurePreset": "pc-gcc-speed"
+    },
+    {
+      "name": "pc-gcc-size",
+      "configurePreset": "pc-gcc-size"
+    },
+    {
+      "name": "pc-gcc-coverage",
+      "configurePreset": "pc-gcc-coverage"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "pc-gcc-debug",
+      "configurePreset": "pc-gcc-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "pc-gcc-release",
+      "configurePreset": "pc-gcc-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "pc-gcc-speed",
+      "configurePreset": "pc-gcc-speed",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "pc-gcc-size",
+      "configurePreset": "pc-gcc-size",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "pc-gcc-coverage",
+      "configurePreset": "pc-gcc-coverage",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

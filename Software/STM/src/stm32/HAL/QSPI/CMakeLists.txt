@@ -1,9 +1,9 @@
 ADD_LIBRARY(
-  QSPI STATIC EXCLUDE_FROM_ALL
+  QSPI STATIC
   include/HAL/QSPI.hpp QSPI.cpp)
 
 TARGET_LINK_LIBRARIES(
   QSPI
-  PRIVATE CmsisBridge HalTypes Clock GPIO Register)
+  PRIVATE CmsisBridge HalTypes Clock GPIO Register project_options)
 
 TARGET_INCLUDE_DIRECTORIES(QSPI PUBLIC include)

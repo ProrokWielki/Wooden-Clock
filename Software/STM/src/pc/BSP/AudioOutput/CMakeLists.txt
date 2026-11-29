@@ -1,5 +1,9 @@
 ADD_LIBRARY(
-  PcAudioOutput STATIC EXCLUDE_FROM_ALL
+  AudioOutput STATIC
   AudioOutput.cpp include/BSP/AudioOutput.hpp)
 
-TARGET_INCLUDE_DIRECTORIES(PcAudioOutput PUBLIC include)
+TARGET_LINK_LIBRARIES(
+  AudioOutput
+  PRIVATE project_options)
+
+TARGET_INCLUDE_DIRECTORIES(AudioOutput PUBLIC include)

@@ -1,0 +1,86 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": {
+    "major": 4,
+    "minor": 0,
+    "patch": 0
+  },
+  "include": [
+    "base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "arm-clang",
+      "hidden": true,
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/config/cmake/toolchain_files/arm-clang.cmake"
+    },
+    {
+      "name": "arm-clang-debug",
+      "inherits": "arm-clang",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "arm-clang-release",
+      "inherits": "arm-clang",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "arm-clang-speed",
+      "inherits": "arm-clang",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Speed"
+      }
+    },
+    {
+      "name": "arm-clang-size",
+      "inherits": "arm-clang",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Size"
+      }
+    },
+    {
+      "name": "arm-clang-hil",
+      "inherits": "arm-clang",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "HIL": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "arm-clang-debug",
+      "configurePreset": "arm-clang-debug"
+    },
+    {
+      "name": "arm-clang-release",
+      "configurePreset": "arm-clang-release"
+    },
+    {
+      "name": "arm-clang-speed",
+      "configurePreset": "arm-clang-speed"
+    },
+    {
+      "name": "arm-clang-size",
+      "configurePreset": "arm-clang-size"
+    },
+    {
+      "name": "arm-clang-hil",
+      "configurePreset": "arm-clang-hil"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "arm-clang-hil",
+      "configurePreset": "arm-clang-hil",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

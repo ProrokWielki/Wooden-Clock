@@ -3,7 +3,7 @@ ADD_LIBRARY(
 
 TARGET_LINK_LIBRARIES(
   Assets
-  INTERFACE Images Animations Texts Sounds)
+  INTERFACE Images Animations Texts Sounds project_options)
 
 TARGET_INCLUDE_DIRECTORIES(Assets INTERFACE .)
 

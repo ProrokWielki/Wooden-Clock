@@ -1,3 +1,7 @@
-IF((CMAKE_BUILD_TYPE STREQUAL "ARM_Debug"))
-  ADD_LIBRARY(FakeHandlers fake_handlers.c)
-ENDIF()
+ADD_LIBRARY(
+  FakeHandlers
+  fake_handlers.c)
+
+TARGET_LINK_LIBRARIES(
+  FakeHandlers
+  PRIVATE project_options)

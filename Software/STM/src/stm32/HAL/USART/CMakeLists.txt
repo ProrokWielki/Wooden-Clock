@@ -1,9 +1,9 @@
 ADD_LIBRARY(
-  USART STATIC EXCLUDE_FROM_ALL
+  USART STATIC
   include/HAL/USART.hpp USART.cpp)
 
 TARGET_INCLUDE_DIRECTORIES(USART PUBLIC include)
 
 TARGET_LINK_LIBRARIES(
   USART
-  PRIVATE CmsisBridge HalTypes Clock Register GPIO)
+  PRIVATE CmsisBridge HalTypes Clock Register GPIO project_options)

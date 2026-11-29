@@ -4,7 +4,7 @@ ADD_LIBRARY(
 
 TARGET_LINK_LIBRARIES(
   Animations
-  PRIVATE Hourglass Arrows)
+  PRIVATE Hourglass Arrows project_options)
 
 TARGET_INCLUDE_DIRECTORIES(Animations PUBLIC .)
 

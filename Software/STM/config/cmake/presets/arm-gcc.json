@@ -1,0 +1,86 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": {
+    "major": 4,
+    "minor": 0,
+    "patch": 0
+  },
+  "include": [
+    "base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "arm-gcc",
+      "hidden": true,
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/config/cmake/toolchain_files/arm-gcc.cmake"
+    },
+    {
+      "name": "arm-gcc-debug",
+      "inherits": "arm-gcc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "arm-gcc-release",
+      "inherits": "arm-gcc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "arm-gcc-speed",
+      "inherits": "arm-gcc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Speed"
+      }
+    },
+    {
+      "name": "arm-gcc-size",
+      "inherits": "arm-gcc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Size"
+      }
+    },
+    {
+      "name": "arm-gcc-hil",
+      "inherits": "arm-gcc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "HIL": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "arm-gcc-debug",
+      "configurePreset": "arm-gcc-debug"
+    },
+    {
+      "name": "arm-gcc-release",
+      "configurePreset": "arm-gcc-release"
+    },
+    {
+      "name": "arm-gcc-speed",
+      "configurePreset": "arm-gcc-speed"
+    },
+    {
+      "name": "arm-gcc-size",
+      "configurePreset": "arm-gcc-size"
+    },
+    {
+      "name": "arm-gcc-hil",
+      "configurePreset": "arm-gcc-hil"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "arm-gcc-hil",
+      "configurePreset": "arm-gcc-hil",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

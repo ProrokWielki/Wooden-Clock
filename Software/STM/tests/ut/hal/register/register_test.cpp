@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include <HAL/Register.hpp>
+#include "../../../../src/stm32/HAL/Register/include/HAL/Register.hpp"
 
 class RegisterTest: public testing::Test
 {

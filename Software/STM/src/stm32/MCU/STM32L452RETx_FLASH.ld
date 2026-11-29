@@ -78,8 +78,7 @@ SECTIONS
     *:*memcpy*(.text .text.* .rodata .rodata.*)
     *:*memset*(.text .text.* .rodata .rodata.*)
 
-    *libc*:*(.text .text.* .rodata .rodata.*)
-    *libgcc*:*(.text .text.* .rodata .rodata.*)
+    *:*memclr*(.text .text.* .rodata .rodata.*)
 
   } > FLASHER
 

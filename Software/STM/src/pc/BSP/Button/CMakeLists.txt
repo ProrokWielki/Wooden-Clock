@@ -1,5 +1,9 @@
 ADD_LIBRARY(
-  PcButton STATIC EXCLUDE_FROM_ALL
+  Button STATIC
   Button.cpp include/BSP/Button.hpp)
 
-TARGET_INCLUDE_DIRECTORIES(PcButton PUBLIC include)
+TARGET_LINK_LIBRARIES(
+  Button
+  PRIVATE project_options)
+
+TARGET_INCLUDE_DIRECTORIES(Button PUBLIC include)

@@ -1,0 +1,10 @@
+INCLUDE("${CMAKE_CURRENT_LIST_DIR}/arm-common.cmake")
+
+SET(CMAKE_C_COMPILER arm-none-eabi-gcc)
+SET(CMAKE_CXX_COMPILER arm-none-eabi-g++)
+SET(CMAKE_ASM_COMPILER arm-none-eabi-gcc)
+
+SET(CMAKE_C_FLAGS_INIT "${ARM_CPU_FLAGS}")
+SET(CMAKE_CXX_FLAGS_INIT "${ARM_CPU_FLAGS}")
+SET(CMAKE_ASM_FLAGS_INIT "${ARM_CPU_FLAGS}")
+SET(CMAKE_EXE_LINKER_FLAGS_INIT "-specs=nosys.specs -Wl,--print-memory-usage")

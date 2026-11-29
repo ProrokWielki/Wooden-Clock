@@ -1,5 +1,5 @@
 ADD_LIBRARY(
-  I2C STATIC EXCLUDE_FROM_ALL
+  I2C STATIC
   I2C.cpp include/HAL/I2C.hpp)
 
 TARGET_LINK_LIBRARIES(
@@ -10,6 +10,7 @@ TARGET_LINK_LIBRARIES(
           HalTypes
           GPIO
           DMA
-          SysConfig)
+          SysConfig
+          project_options)
 
 TARGET_INCLUDE_DIRECTORIES(I2C PUBLIC include)

@@ -1,83 +1,51 @@
-CMAKE_MINIMUM_REQUIRED(VERSION 3.30)
+CMAKE_MINIMUM_REQUIRED(VERSION 4.1)
 
-IF(NOT DEFINED CMAKE_BUILD_TYPE)
-  SET(CMAKE_BUILD_TYPE " ")
-ENDIF()
-
-IF((CMAKE_BUILD_TYPE STREQUAL "ARM_Debug")
-   OR (CMAKE_BUILD_TYPE STREQUAL "ARM_Release")
-   OR (CMAKE_BUILD_TYPE STREQUAL "ARM_Size")
-   OR (CMAKE_BUILD_TYPE STREQUAL "ARM_Speed"))
-  SET(CMAKE_TOOLCHAIN_FILE
-      ${CMAKE_SOURCE_DIR}/config/cmake/toolchain_files/stm32l452xx.cmake)
-ELSEIF(CMAKE_BUILD_TYPE STREQUAL "x86_Clang")
-  SET(CMAKE_TOOLCHAIN_FILE
-      ${CMAKE_SOURCE_DIR}/config/cmake/toolchain_files/x86_clang.cmake)
-ELSEIF(CMAKE_BUILD_TYPE STREQUAL "x86_GCC")
-  SET(CMAKE_TOOLCHAIN_FILE
-      ${CMAKE_SOURCE_DIR}/config/cmake/toolchain_files/x86_gcc.cmake)
-ELSE()
-  MESSAGE(
-    FATAL_ERROR
-      "\
-CMAKE_BUILD_TYPE not set. Please provide -DCMAKE_BUILD_TYPE=<BUILD_TYPE>
-Supported BUILD_TYEPE:
-  ARM_Release      Release build - no debug symbols and 02\n\
-  ARM_Debug        Debug build - debug symbols and 00\n\
-  ARM_Size         Size optimized build - no debug symbols\n\
-  ARM_Speed        Speed optimized build - no debug symbols\n\
-  x86_Clang    Builds libs and unit tests for host machine using clang\n\
-  x86_GCC      Builds libs and unit tests for host machine using gcc\n\
-  ")
-ENDIF()
-
-PROJECT(WoodenClock)
+PROJECT(WoodenClock LANGUAGES C CXX ASM)
 
 SET(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-ADD_CUSTOM_TARGET(
-  copy-compile-commands ALL
-  ${CMAKE_COMMAND} -E copy_if_different
-  ${CMAKE_BINARY_DIR}/compile_commands.json ${CMAKE_CURRENT_LIST_DIR})
-
-SET(CMAKE_CXX_STANDARD 23)
 SET(CMAKE_C_STANDARD 23)
-ENABLE_LANGUAGE(C ASM CXX)
+SET(CMAKE_C_STANDARD_REQUIRED ON)
+SET(CMAKE_CXX_STANDARD 23)
+SET(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-IF(CMAKE_EXPORT_COMPILE_COMMANDS)
+IF(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
   SET(CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES
       ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
 ENDIF()
 
-ADD_COMPILE_DEFINITIONS(STM32L452xx)
+OPTION(HIL "Build HIL tests instead of firmware (ARM, Debug)" OFF)
+OPTION(UNIT_TESTS "Build gtest unit tests (PC)" ON)
 
-ADD_CUSTOM_TARGET(
-  doc COMMAND doxygen ${CMAKE_CURRENT_SOURCE_DIR}/config/doxygen/Doxyfile)
+IF(HIL AND NOT (CMAKE_CROSSCOMPILING AND CMAKE_BUILD_TYPE STREQUAL "Debug"))
+  MESSAGE(FATAL_ERROR "HIL needs an ARM toolchain and a Debug build")
+ENDIF()
 
-ADD_CUSTOM_TARGET(tidy COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/ci/run_clang_tidy.sh
-                               ${CMAKE_CURRENT_LIST_DIR})
-
-ADD_CUSTOM_TARGET(iwyu COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/ci/run_iwyu.sh
-                               ${CMAKE_CURRENT_LIST_DIR})
-
-ADD_CUSTOM_TARGET(
-  flash
-  COMMAND
-    openocd -f /usr/share/openocd/scripts/interface/jlink.cfg -c
-    "transport select swd" -f /usr/share/openocd/scripts/target/stm32l4x.cfg -c
-    "program ${CMAKE_BINARY_DIR}/src/stm32/WoodenClock.elf reset exit")
-
-ADD_CUSTOM_TARGET(
-  coverage
-  COMMAND
-    mkdir -p coverage && lcov --ignore-errors inconsistent --ignore-errors
-    mismatch -c -d . -o coverage/coverage.in && lcov -r coverage/coverage.in
-    '*/tests/*' '/usr/include/*' 'googlemock/*' 'googletest/*' -o
-    coverage/filtered.in && genhtml coverage/filtered.in -o coverage/)
-
+INCLUDE(config/cmake/BuildTypes.cmake)
+INCLUDE(config/cmake/Flags.cmake)
 ENABLE_TESTING()
 
-ADD_SUBDIRECTORY(lib)
-ADD_SUBDIRECTORY(src)
-ADD_SUBDIRECTORY(tests)
+IF(CMAKE_CROSSCOMPILING)
+  ADD_SUBDIRECTORY(src/stm32)
+  ADD_SUBDIRECTORY(lib)
+
+  IF(HIL)
+    ADD_SUBDIRECTORY(tests/hil)
+  ELSE()
+    ADD_SUBDIRECTORY(src/stm32/main)
+  ENDIF()
+ELSE()
+  ADD_SUBDIRECTORY(src/pc)
+  ADD_SUBDIRECTORY(src/pc/main)
+  ADD_SUBDIRECTORY(lib/EmbedGUI)
+
+  IF(UNIT_TESTS)
+    ADD_SUBDIRECTORY(src/stm32/HAL/hal_types)
+    ADD_SUBDIRECTORY(tests/ut)
+  ENDIF()
+ENDIF()
+
+ADD_SUBDIRECTORY(src/APP)
 ADD_SUBDIRECTORY(../Messages/protos ${CMAKE_CURRENT_BINARY_DIR}/Messages)
+
+INCLUDE(config/cmake/Tools.cmake)

@@ -1,0 +1,95 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": {
+    "major": 4,
+    "minor": 0,
+    "patch": 0
+  },
+  "include": [
+    "base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "pc-clang",
+      "hidden": true,
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/config/cmake/toolchain_files/pc-clang.cmake"
+    },
+    {
+      "name": "pc-clang-debug",
+      "inherits": "pc-clang",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "pc-clang-release",
+      "inherits": "pc-clang",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "pc-clang-speed",
+      "inherits": "pc-clang",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Speed"
+      }
+    },
+    {
+      "name": "pc-clang-size",
+      "inherits": "pc-clang",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Size"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "pc-clang-debug",
+      "configurePreset": "pc-clang-debug"
+    },
+    {
+      "name": "pc-clang-release",
+      "configurePreset": "pc-clang-release"
+    },
+    {
+      "name": "pc-clang-speed",
+      "configurePreset": "pc-clang-speed"
+    },
+    {
+      "name": "pc-clang-size",
+      "configurePreset": "pc-clang-size"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "pc-clang-debug",
+      "configurePreset": "pc-clang-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "pc-clang-release",
+      "configurePreset": "pc-clang-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "pc-clang-speed",
+      "configurePreset": "pc-clang-speed",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "pc-clang-size",
+      "configurePreset": "pc-clang-size",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

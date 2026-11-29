@@ -4,4 +4,4 @@ ADD_LIBRARY(
 
 TARGET_LINK_LIBRARIES(
   Images
-  PUBLIC EmbedGUI)
+  PUBLIC EmbedGUI project_options)

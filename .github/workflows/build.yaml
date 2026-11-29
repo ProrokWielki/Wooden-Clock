@@ -13,9 +13,9 @@ jobs:
       image-version: ${{ steps.version.outputs.value }}
     steps:
       - id: version
-        run: echo "value=${{ '0.5.2' }}" >> $GITHUB_OUTPUT
+        run: echo "value=${{ '0.6.0' }}" >> $GITHUB_OUTPUT
 
-  x86_Clang:
+  x86_clang_debug:
     needs: setup
     runs-on: ubuntu-latest
     container:
@@ -27,10 +27,10 @@ jobs:
         submodules: recursive
         token: ${{ secrets.PAT_TOKEN }}
     - name: build 
-      run: mkdir -p Software/STM/build && cd Software/STM/build && cmake -DCMAKE_BUILD_TYPE=x86_Clang .. && make
+      run: cd Software/STM && cmake --preset pc-clang-debug && cmake --build --preset pc-clang-debug 
     - name: test 
-      run: cd Software/STM/build && cmake -DCMAKE_BUILD_TYPE=x86_GCC .. && make test
-  x86_GCC:
+      run: cd Software/STM && ctest --preset pc-clang-debug
+  x86_clang_size:
     needs: setup
     runs-on: ubuntu-latest
     container:
@@ -42,10 +42,10 @@ jobs:
         submodules: recursive
         token: ${{ secrets.PAT_TOKEN }}
     - name: build 
-      run: mkdir -p Software/STM/build && cd Software/STM/build && cmake -DCMAKE_BUILD_TYPE=x86_GCC .. && make
+      run: cd Software/STM && cmake --preset pc-clang-size && cmake --build --preset pc-clang-size 
     - name: test 
-      run: cd Software/STM/build && cmake -DCMAKE_BUILD_TYPE=x86_GCC .. && make test
-  ARM_Debug:
+      run: cd Software/STM && ctest --preset pc-clang-size
+  x86_clang_speed:
     needs: setup
     runs-on: ubuntu-latest
     container:
@@ -57,8 +57,10 @@ jobs:
         submodules: recursive
         token: ${{ secrets.PAT_TOKEN }}
     - name: build 
-      run: mkdir -p Software/STM/build && cd Software/STM/build && cmake -DCMAKE_BUILD_TYPE=ARM_Debug .. && make
-  ARM_Release:
+      run: cd Software/STM && cmake --preset pc-clang-speed && cmake --build --preset pc-clang-speed 
+    - name: test 
+      run: cd Software/STM && ctest --preset pc-clang-speed
+  x86_clang_release:
     needs: setup
     runs-on: ubuntu-latest
     container:
@@ -70,8 +72,10 @@ jobs:
         submodules: recursive
         token: ${{ secrets.PAT_TOKEN }}
     - name: build 
-      run: mkdir -p Software/STM/build && cd Software/STM/build && cmake -DCMAKE_BUILD_TYPE=ARM_Release .. && make
-  ARM_Size:
+      run: cd Software/STM && cmake --preset pc-clang-release && cmake --build --preset pc-clang-release 
+    - name: test 
+      run: cd Software/STM && ctest --preset pc-clang-release
+  x86_gcc_debug:
     needs: setup
     runs-on: ubuntu-latest
     container:
@@ -83,8 +87,10 @@ jobs:
         submodules: recursive
         token: ${{ secrets.PAT_TOKEN }}
     - name: build 
-      run: mkdir -p Software/STM/build && cd Software/STM/build && cmake -DCMAKE_BUILD_TYPE=ARM_Size .. && make
-  ARM_Speed:
+      run: cd Software/STM && cmake --preset pc-gcc-debug && cmake --build --preset pc-gcc-debug 
+    - name: test 
+      run: cd Software/STM && ctest --preset pc-gcc-debug
+  x86_gcc_size:
     needs: setup
     runs-on: ubuntu-latest
     container:
@@ -96,7 +102,128 @@ jobs:
         submodules: recursive
         token: ${{ secrets.PAT_TOKEN }}
     - name: build 
-      run: mkdir -p Software/STM/build && cd Software/STM/build && cmake -DCMAKE_BUILD_TYPE=ARM_Speed .. && make
+      run: cd Software/STM && cmake --preset pc-gcc-size && cmake --build --preset pc-gcc-size 
+    - name: test 
+      run: cd Software/STM && ctest --preset pc-gcc-size
+  x86_gcc_speed:
+    needs: setup
+    runs-on: ubuntu-latest
+    container:
+      image: pawelwarzecha/wooden_clock:${{ needs.setup.outputs.image-version }}
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v3
+      with:
+        submodules: recursive
+        token: ${{ secrets.PAT_TOKEN }}
+    - name: build 
+      run: cd Software/STM && cmake --preset pc-gcc-speed && cmake --build --preset pc-gcc-speed 
+    - name: test 
+      run: cd Software/STM && ctest --preset pc-gcc-speed
+  arm_gcc_debug:
+    needs: setup
+    runs-on: ubuntu-latest
+    container:
+      image: pawelwarzecha/wooden_clock:${{ needs.setup.outputs.image-version }}
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v3
+      with:
+        submodules: recursive
+        token: ${{ secrets.PAT_TOKEN }}
+    - name: build 
+      run: cd Software/STM && cmake --preset arm-gcc-debug && cmake --build --preset arm-gcc-debug
+  arm_gcc_size:
+    needs: setup
+    runs-on: ubuntu-latest
+    container:
+      image: pawelwarzecha/wooden_clock:${{ needs.setup.outputs.image-version }}
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v3
+      with:
+        submodules: recursive
+        token: ${{ secrets.PAT_TOKEN }}
+    - name: build 
+      run: cd Software/STM && cmake --preset arm-gcc-size && cmake --build --preset arm-gcc-size
+  arm_gcc_speed:
+    needs: setup
+    runs-on: ubuntu-latest
+    container:
+      image: pawelwarzecha/wooden_clock:${{ needs.setup.outputs.image-version }}
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v3
+      with:
+        submodules: recursive
+        token: ${{ secrets.PAT_TOKEN }}
+    - name: build 
+      run: cd Software/STM && cmake --preset arm-gcc-speed && cmake --build --preset arm-gcc-speed 
+  arm_gcc_release:
+    needs: setup
+    runs-on: ubuntu-latest
+    container:
+      image: pawelwarzecha/wooden_clock:${{ needs.setup.outputs.image-version }}
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v3
+      with:
+        submodules: recursive
+        token: ${{ secrets.PAT_TOKEN }}
+    - name: build 
+      run: cd Software/STM && cmake --preset arm-gcc-release && cmake --build --preset arm-gcc-release 
+  arm_clang_debug:
+    needs: setup
+    runs-on: ubuntu-latest
+    container:
+      image: pawelwarzecha/wooden_clock:${{ needs.setup.outputs.image-version }}
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v3
+      with:
+        submodules: recursive
+        token: ${{ secrets.PAT_TOKEN }}
+    - name: build 
+      run: cd Software/STM && cmake --preset arm-clang-debug && cmake --build --preset arm-clang-debug
+  arm_clang_size:
+    needs: setup
+    runs-on: ubuntu-latest
+    container:
+      image: pawelwarzecha/wooden_clock:${{ needs.setup.outputs.image-version }}
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v3
+      with:
+        submodules: recursive
+        token: ${{ secrets.PAT_TOKEN }}
+    - name: build 
+      run: cd Software/STM && cmake --preset arm-clang-size && cmake --build --preset arm-clang-size
+  arm_clang_speed:
+    needs: setup
+    runs-on: ubuntu-latest
+    container:
+      image: pawelwarzecha/wooden_clock:${{ needs.setup.outputs.image-version }}
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v3
+      with:
+        submodules: recursive
+        token: ${{ secrets.PAT_TOKEN }}
+    - name: build 
+      run: cd Software/STM && cmake --preset arm-clang-speed && cmake --build --preset arm-clang-speed 
+  arm_clang_release:
+    needs: setup
+    runs-on: ubuntu-latest
+    container:
+      image: pawelwarzecha/wooden_clock:${{ needs.setup.outputs.image-version }}
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v3
+      with:
+        submodules: recursive
+        token: ${{ secrets.PAT_TOKEN }}
+    - name: build 
+      run: cd Software/STM && cmake --preset arm-clang-release && cmake --build --preset arm-clang-release 
   Arduino:
     needs: setup
     runs-on: ubuntu-latest

@@ -1,0 +1,11 @@
+ADD_EXECUTABLE(
+  WoodenClock
+  main.cpp)
+
+SET_TARGET_PROPERTIES(WoodenClock PROPERTIES OUTPUT_NAME WoodenClock)
+
+TARGET_LINK_LIBRARIES(
+  WoodenClock
+  PRIVATE APP MCU BSP CMSIS project_options)
+
+STM32_EXECUTABLE(WoodenClock)

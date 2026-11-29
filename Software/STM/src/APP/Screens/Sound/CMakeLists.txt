@@ -6,4 +6,4 @@ TARGET_INCLUDE_DIRECTORIES(ScreenSound PUBLIC include)
 
 TARGET_LINK_LIBRARIES(
   ScreenSound
-  PRIVATE BSP EmbedGUI)
+  PRIVATE BSP EmbedGUI project_options)

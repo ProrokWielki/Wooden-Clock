@@ -1,27 +1,20 @@
-IF((CMAKE_BUILD_TYPE STREQUAL "x86_Clang") OR (CMAKE_BUILD_TYPE STREQUAL
-                                               "x86_GCC"))
+SET(GPIO_SOURCES ${CMAKE_SOURCE_DIR}/src/stm32/HAL/GPIO/GPIO.cpp
+                 ${CMAKE_SOURCE_DIR}/src/stm32/HAL/GPIO/include/HAL/GPIO.hpp)
 
-  GET_TARGET_PROPERTY(GPIO_SOURCES GPIO SOURCES)
+ADD_EXECUTABLE(
+  UtGpioTest
+  ${GPIO_SOURCES} gpio_test.cpp)
 
-  SET(UPDATED_SOURCES "")
+TARGET_LINK_LIBRARIES(
+  UtGpioTest
+  GTest::gtest_main
+  GTest::gmock
+  RegisterMock
+  ClockMock
+  SysConfigMock
+  CmsisBridge
+  HalTypes
+  project_options)
 
-  FOREACH(FILE ${GPIO_SOURCES})
-    LIST(APPEND UPDATED_SOURCES
-         "${CMAKE_SOURCE_DIR}/src/stm32/HAL/GPIO/${FILE}")
-  ENDFOREACH()
-
-  ADD_EXECUTABLE(UtGpioTest ${UPDATED_SOURCES} gpio_test.cpp)
-  TARGET_LINK_LIBRARIES(
-    UtGpioTest
-    GTest::gtest_main
-    GTest::gmock
-    RegisterMock
-    ClockMock
-    SysConfigMock
-    CmsisBridge
-    HalTypes)
-
-  INCLUDE(GoogleTest)
-  GTEST_DISCOVER_TESTS(UtGpioTest)
-
-ENDIF()
+INCLUDE(GoogleTest)
+GTEST_DISCOVER_TESTS(UtGpioTest)

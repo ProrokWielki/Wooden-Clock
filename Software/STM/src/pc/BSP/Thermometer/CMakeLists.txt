@@ -1,5 +1,8 @@
 ADD_LIBRARY(
-  PcThermometer STATIC EXCLUDE_FROM_ALL
-  Thermometer.cpp include/BSP/Thermometer.hpp)
+  Thermometer STATIC
+  include/BSP/Thermometer.hpp Thermometer.cpp)
 
-TARGET_INCLUDE_DIRECTORIES(PcThermometer PUBLIC include)
+TARGET_LINK_LIBRARIES(
+  Thermometer project_options)
+
+TARGET_INCLUDE_DIRECTORIES(Thermometer PUBLIC include)

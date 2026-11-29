@@ -1,7 +1,7 @@
 ADD_LIBRARY(
-  MCU STATIC EXCLUDE_FROM_ALL
+  MCU STATIC
   startup_stm32l452xx.s SystemInit.c)
 
 TARGET_LINK_LIBRARIES(
   MCU
-  PRIVATE CMSIS)
+  PRIVATE CMSIS project_options)

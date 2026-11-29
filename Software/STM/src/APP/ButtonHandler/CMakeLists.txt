@@ -8,4 +8,4 @@ TARGET_INCLUDE_DIRECTORIES(ButtonHandler PUBLIC include)
 
 TARGET_LINK_LIBRARIES(
   ButtonHandler
-  PRIVATE BSP)
+  PRIVATE BSP project_options)

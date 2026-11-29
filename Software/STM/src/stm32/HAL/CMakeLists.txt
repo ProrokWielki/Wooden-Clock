@@ -1,33 +1,32 @@
-IF(NOT ((CMAKE_BUILD_TYPE STREQUAL "x86_Clang") OR (CMAKE_BUILD_TYPE STREQUAL
-                                                    "x86_GCC")))
+ADD_LIBRARY(
+  HAL STATIC
+  HAL.cpp include/HAL/HAL.hpp)
 
-  ADD_LIBRARY(HAL STATIC EXCLUDE_FROM_ALL HAL.cpp include/HAL/HAL.hpp)
+TARGET_LINK_LIBRARIES(
+  HAL
+  PUBLIC I2C
+         SPI
+         Register
+         DMA
+         DAC
+         Timer
+         GPIO
+         74HC595
+         LSM9DS1
+         BME280
+         S25FL129P
+         Flash
+         TLC59208F
+         SysConfig
+         ISR
+         QSPI
+         RTC
+         USART
+         Clock
+         Power
+  PRIVATE project_options)
 
-  TARGET_LINK_LIBRARIES(
-    HAL
-    PUBLIC I2C
-           SPI
-           Register
-           DMA
-           DAC
-           Timer
-           GPIO
-           74HC595
-           LSM9DS1
-           BME280
-           S25FL129P
-           Flash
-           TLC59208F
-           SysConfig
-           ISR
-           QSPI
-           RTC
-           USART
-           Clock
-           Power)
-
-  TARGET_INCLUDE_DIRECTORIES(HAL PUBLIC include)
-ENDIF()
+TARGET_INCLUDE_DIRECTORIES(HAL PUBLIC include)
 
 ADD_SUBDIRECTORY(Register)
 ADD_SUBDIRECTORY(DMA)
@@ -45,8 +44,4 @@ ADD_SUBDIRECTORY(SysConfig)
 ADD_SUBDIRECTORY(Power)
 ADD_SUBDIRECTORY(QSPI)
 ADD_SUBDIRECTORY(hal_types)
-
-IF(NOT ((CMAKE_BUILD_TYPE STREQUAL "x86_Clang") OR (CMAKE_BUILD_TYPE STREQUAL
-                                                    "x86_GCC")))
-  ADD_SUBDIRECTORY(cmsis_bridge)
-ENDIF()
+ADD_SUBDIRECTORY(cmsis_bridge)
