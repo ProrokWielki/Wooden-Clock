@@ -14,7 +14,7 @@ git clone --recurse-submodules https://github.com/ProrokWielki/Wooden-Clock.git
 
 ### Pull the docker image ###
 ```
-docker pull pawelwarzecha/wooden_clock:0.5.2
+docker pull pawelwarzecha/wooden_clock:0.6.0
 ```
 
 ### Run docker ###
@@ -34,26 +34,38 @@ docker run \
 
 ### Build - inside docker ###
 
-#### Supported build types ###
+#### Supported build types (presets) ###
 ```
-    ARM_Release  Release build - no debug symbols and 02
-    ARM_Debug    Debug build - debug symbols and 00
-    ARM_Size     Size optimized build - no debug symbols
-    ARM_Speed    Speed optimized build - no debug symbols
-    x86_Clang    Builds libs and unit tests for host machine using clang
-    x86_GCC      Builds libs and unit tests for host machine using gcc
+  pc-gcc-debug
+  pc-gcc-release
+  pc-gcc-speed
+  pc-gcc-size
+  pc-gcc-coverage
+  pc-clang-debug
+  pc-clang-release
+  pc-clang-speed
+  pc-clang-size
+  arm-gcc-debug
+  arm-gcc-release
+  arm-gcc-speed
+  arm-gcc-size
+  arm-gcc-hil
+  arm-clang-debug
+  arm-clang-release
+  arm-clang-speed
+  arm-clang-size
+  arm-clang-hil
 ```
-* **x86_*** builds are used for testing the project on the PC. CAn be used to run unit tests or use the GUI to emulate the hardware.
-* **ARM_*** builds are for running the project on the dedicated board and running the `HIL` tests.
+* **pc-*** builds used for testing the project on the PC. Can be used to run unit tests or use the GUI to emulate the hardware.
+* **arm-*** builds for running the project on the dedicated board.
+* ***-hil** builds for runing `HIL` tests on the dedicated board. 
 
 #### building ####
 
 ```
 cd /workspaces/Software/STM
-mkdir build
-cd build
-cmake -DCMAKE_BUILD_TYPE=<BUILD_TYPE> ..
-make
+cmake --preset <preset>
+cmake --build --preset <preset>
 ```
 
 ## Running ##
@@ -63,13 +75,13 @@ make
 #### Running unit tests ####
 
 ```
-make test
+ctest --preset <pc preset>
 ```
 
 #### Running the simulator ####
 
 ```
-./src/pc/WoodenClockSimulator
+cmake --build --preset <pc preset> --target run 
 ```
 
 ### ARM build ###
@@ -81,7 +93,7 @@ For this you need to connect the board to the PC to be able to flash the softwar
 This will flash the target with the test bin and test if the behavior of the board is correct.
 
 ```
-make test
+ctest --preset <hil preset>
 ```
 
 #### Flashing the software ####
@@ -89,10 +101,10 @@ make test
 ##### Flashing the internal flash ####
 
 ```
-make flash
+cmake --build --preset <arm preset> --target flash
 ```
 
-##### Flahsing the external flash ####
+##### Flashing the external flash ####
 
 ```
 cd /workspaces/Software/Flasher
@@ -100,4 +112,20 @@ make
 ./flasher.py --file /workspaces/Software/STM/buil2/src/stm32/WoodenClock.elf --dev /dev/ttyUSB0
 ```
 
+#### Targets ####
 
+```
+tidy
+doc
+iwyu
+flash
+coverage
+run
+```
+
+* *tidy* - runs `clang-tidy`.
+* *doc* - builds `doxygen` documentation.
+* *iwuy* - runs `iwyu`.
+* *flash* - flashes the board.
+* *coverage* - builds and measures code coverage.
+* *run* - launches WoodenClockSimulator
