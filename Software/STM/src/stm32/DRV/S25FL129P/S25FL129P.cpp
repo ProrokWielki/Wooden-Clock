@@ -54,7 +54,8 @@ void S25FL129P::erase_chip()
         return;
     }
 
-    qspi_.send_command(QSPI::Mode::SingleLine, 0xC7);
+    constexpr uint8_t ERASE_CHIP_COMMAND{0xC7};
+    qspi_.send_command(QSPI::Mode::SingleLine, ERASE_CHIP_COMMAND);
 
     while (is_erase_in_progress())
         ;
@@ -154,5 +155,6 @@ void S25FL129P::switch_to_quad_mode()
 
 void S25FL129P::enable_write()
 {
-    qspi_.send_command(QSPI::Mode::SingleLine, 0x06);
+    constexpr uint8_t ENABLE_WRITE_COMMAND{0x06};
+    qspi_.send_command(QSPI::Mode::SingleLine, ENABLE_WRITE_COMMAND);
 }
