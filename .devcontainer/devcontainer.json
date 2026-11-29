@@ -1,5 +1,5 @@
 {
-    "image": "pawelwarzecha/wooden_clock:0.5.2",
+    "image": "pawelwarzecha/wooden_clock:0.6.0",
     "customizations": {
         "vscode": {
             "extensions": [

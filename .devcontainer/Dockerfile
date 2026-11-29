@@ -1,4 +1,4 @@
-FROM alpine:3.23.5
+FROM alpine:3.24.4
 
 RUN apk update && \
     apk add \ 
@@ -9,6 +9,8 @@ RUN apk update && \
     g++-arm-none-eabi \
     cmake \ 
     make \
+    ninja \ 
+    compiler-rt \
     clang \
     clang-extra-tools \
     git \
