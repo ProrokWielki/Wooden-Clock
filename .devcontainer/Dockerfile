@@ -29,6 +29,9 @@ RUN apk update && \
     openjdk8-jre \
     black \
     py3-flake8 \
-    ruff
+    ruff 
 
 RUN pip install protobuf grpcio-tools cmakelang platformio readelf --break-system-packages
+
+RUN apk add ripgrep
+RUN ln -s /usr/bin/rg /usr/bin/ripgrep

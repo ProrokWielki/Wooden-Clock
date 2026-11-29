@@ -14,7 +14,7 @@ git clone --recurse-submodules https://github.com/ProrokWielki/Wooden-Clock.git
 
 ### Pull the docker image ###
 ```
-docker pull pawelwarzecha/wooden_clock:0.6.0
+docker pull pawelwarzecha/wooden_clock:0.6.1
 ```
 
 ### Run docker ###
@@ -29,7 +29,7 @@ docker run \
   -v /dev/bus/usb:/dev/bus/usb \
   -v /dev/:/dev/ \
   -v ./Wooden-Clock:/workspaces \
-  -it pawelwarzecha/wooden_clock:0.6.0
+  -it pawelwarzecha/wooden_clock:0.6.1
 ```
 
 ### Build - inside docker ###

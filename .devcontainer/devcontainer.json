@@ -1,10 +1,10 @@
 {
-    "image": "pawelwarzecha/wooden_clock:0.6.0",
+    "image": "pawelwarzecha/wooden_clock:0.6.1",
     "customizations": {
         "vscode": {
             "extensions": [
                 "wayou.vscode-todo-highlight",
-                "Gruntfuggly.todo-tree",
+                "fanaticpythoner.better-todo-tree",
                 "xaver.clang-format",
                 "llvm-vs-code-extensions.vscode-clangd",
                 "twxs.cmake",
@@ -13,8 +13,7 @@
                 "streetsidesoftware.code-spell-checker",
                 "cheshirekow.cmake-format",
                 "ms-python.python",
-                "ms-azuretools.vscode-docker",
-                "Glasslabs.arm-developer-toolkit"
+                "ms-azuretools.vscode-docker"
             ]
         }
     },
